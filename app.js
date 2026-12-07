@@ -71,11 +71,47 @@ async function refreshData(){
   if(isAdmin)await renderAdmin();
  }catch(e){toast("تعذر تحديث البيانات: "+e.message)}
 }
+
 function renderProducts(){
- const html=allProducts.map(p=>`<div class="product-card">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="">`:""}<div class="inside"><h4>${esc(p.name)}</h4><div class="product-price">${money(p.price)}</div><p>${esc(p.caption||"")}</p><small>عمولة ${Number(p.rate)||0}%</small></div></div>`).join("");
+ const html=allProducts.map(p=>`
+  <div class="product-card">
+   ${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="">`:""}
+   <div class="inside">
+    <h4>${esc(p.name)}</h4>
+    <div class="product-price">${money(p.price)}</div>
+    <p>${esc(p.caption||"")}</p>
+    <small>عمولة ${Number(p.rate)||0}%</small>
+    ${isAdmin?`
+     <button class="btn secondary small-btn"
+       onclick="deleteProduct('${p.id}')">
+       🗑️ حذف المنتج
+     </button>
+    `:""}
+   </div>
+  </div>
+ `).join("");
+
  $("productList").innerHTML=html||'<p class="hint">لا توجد منتجات منشورة حالياً.</p>';
  $("adminProducts").innerHTML=isAdmin?html:"";
 }
+
+window.deleteProduct=async id=>{
+ if(!isAdmin)return toast("غير مسموح لك بحذف المنتجات");
+
+ const product=allProducts.find(p=>p.id===id);
+ if(!product)return;
+
+ if(!confirm("هل أنت متأكد من حذف المنتج نهائياً: "+product.name+"؟"))return;
+
+ try{
+  await db.collection("products").doc(id).delete();
+  toast("تم حذف المنتج بنجاح.");
+  await refreshData();
+ }catch(e){
+  toast("تعذر حذف المنتج: "+e.message);
+ }
+};
+
 async function submitLead(e){
  e.preventDefault();const b=e.submitter;b.disabled=true;
  try{
@@ -120,16 +156,76 @@ function renderCommissions(){
  const html=rows?`<table><thead><tr><th>المسوّق</th><th>المبيعات المؤهلة</th><th>النسبة</th><th>العمولة</th><th>الحالة</th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="message-box">لا توجد عمولات.</div>';
  $("commissionList").innerHTML=isAdmin?html:html;
 }
+
+
 async function addPayout(e){
- e.preventDefault();const uid=$("payoutUser").value,amount=Number($("payoutAmount").value);if(!uid||amount<=0)return;
+ e.preventDefault();
+
+ const uid=$("payoutUser").value;
+ const amount=Number($("payoutAmount").value);
+ const method=$("payoutMethod").value.trim();
+ const reference=$("payoutRef").value.trim();
+
+ if(!uid || !Number.isFinite(amount) || amount<=0){
+  return toast("أدخل بيانات الدفع بشكل صحيح");
+ }
+
  try{
-  const due=allCommissions.filter(c=>c.marketerId===uid&&c.status==="due").reduce((s,c)=>s+Number(c.amount||0),0);
-  if(amount>due)return toast("المبلغ أكبر من العمولات المستحقة ("+money(due)+")");
-  await db.collection("payouts").add({marketerId:uid,marketerName:allUsers.find(u=>u.id===uid)?.name||"",amount,method:$("payoutMethod").value.trim(),reference:$("payoutRef").value.trim(),createdAt:firebase.firestore.FieldValue.serverTimestamp(),createdBy:currentUser.uid});
-  // النسخة الأولى: الدفع الجزئي/الكامل يتطلب اختيار عمولات محددة في تطوير لاحق.
-  toast("سُجلت الدفعة. حدّث حالة العمولات المدفوعة يدوياً من Firebase Console بعد مطابقة السجل.");e.target.reset();await refreshData();
- }catch(e){toast("تعذر تسجيل الدفعة: "+e.message)}
+  const dueSnap=await db.collection("commissions")
+   .where("marketerId","==",uid)
+   .where("status","==","due")
+   .limit(500)
+   .get();
+
+  if(dueSnap.empty){
+   return toast("لا توجد عمولات مستحقة لهذا المسوق");
+  }
+
+  if(dueSnap.size>=500){
+   return toast("عدد العمولات كبير، راجع الإدارة");
+  }
+
+  const due=dueSnap.docs.reduce(
+   (sum,d)=>sum+Number(d.data().amount||0),0
+  );
+
+  if(amount!==due){
+   return toast("يجب دفع كامل المستحقات: "+money(due));
+  }
+
+  const payoutRef=db.collection("payouts").doc();
+  const batch=db.batch();
+
+  batch.set(payoutRef,{
+   marketerId:uid,
+   marketerName:allUsers.find(u=>u.id===uid)?.name||"",
+   amount:amount,
+   method:method,
+   reference:reference,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+   createdBy:currentUser.uid
+  });
+
+  dueSnap.docs.forEach(d=>{
+   batch.update(d.ref,{
+    status:"paid",
+    paidAt:firebase.firestore.FieldValue.serverTimestamp(),
+    payoutId:payoutRef.id
+   });
+  });
+
+  await batch.commit();
+
+  toast("تم تسجيل الدفع وتحديث العمولات بنجاح");
+  e.target.reset();
+  await refreshData();
+
+ }catch(err){
+  toast("تعذر تسجيل الدفعة: "+err.message);
+ }
 }
+
+
 function renderPayouts(){
  const rows=allPayouts.map(p=>`<tr><td>${esc(p.marketerName||"")}</td><td>${money(p.amount)}</td><td>${esc(p.method)}</td><td>${esc(p.reference||"—")}</td></tr>`).join("");
  $("payoutList").innerHTML=rows?`<table><thead><tr><th>المسوّق</th><th>المبلغ</th><th>الطريقة</th><th>المرجع</th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="message-box">لا توجد دفعات مسجلة.</div>';
