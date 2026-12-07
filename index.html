@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,147 +7,266 @@
   <meta name="theme-color" content="#14243a">
   <title>شركة الأفق للتسويق الإلكتروني</title>
   <link rel="stylesheet" href="style.css">
+
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="firebase-config.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=20261208"></script>
 </head>
 <body>
+
 <header class="topbar">
-  <div class="brand"><div class="logo">أ</div><div><b>شركة الأفق</b><small>للتسويق الإلكتروني</small></div></div>
+  <div class="brand">
+    <div class="logo">أ</div>
+    <div>
+      <b>شركة الأفق</b>
+      <small>للتسويق الإلكتروني</small>
+    </div>
+  </div>
   <button id="logoutBtn" class="btn ghost hidden">تسجيل الخروج</button>
 </header>
 
 <main class="container">
+
   <section id="authView" class="auth-layout">
     <div class="hero">
       <span class="eyebrow">AL AFAQ MARKETING</span>
       <h1>سوّق منتجاتنا<br>واربح من مبيعاتك</h1>
       <p>انضم إلى فريق شركة الأفق للتسويق الإلكتروني، وابدأ التسويق من هاتفك من أي محافظة عراقية.</p>
-      <div class="hero-points"><span>✓ التسجيل مجاني</span><span>✓ لا تحتاج رأس مال</span><span>✓ عمولات أسبوعية</span></div>
+      <div class="hero-points">
+        <span>✓ التسجيل مجاني</span>
+        <span>✓ لا تحتاج رأس مال</span>
+        <span>✓ عمولات أسبوعية</span>
+      </div>
     </div>
+
     <div class="panel auth-panel">
       <div class="tabs">
         <button class="tab active" data-tab="login">تسجيل الدخول</button>
         <button class="tab" data-tab="register">إنشاء حساب</button>
       </div>
+
       <form id="loginForm" class="form">
         <h2>مرحباً بعودتك</h2>
-        <label>البريد الإلكتروني<input id="loginEmail" type="email" required autocomplete="email"></label>
-        <label>كلمة المرور<input id="loginPassword" type="password" required autocomplete="current-password"></label>
+        <label>البريد الإلكتروني
+          <input id="loginEmail" type="email" required autocomplete="email">
+        </label>
+        <label>كلمة المرور
+          <input id="loginPassword" type="password" required autocomplete="current-password">
+        </label>
         <button class="btn primary" type="submit">دخول إلى حسابي</button>
       </form>
+
       <form id="registerForm" class="form hidden">
         <h2>طلب الانضمام للفريق</h2>
-        <label>الاسم الكامل<input id="regName" required maxlength="70"></label>
-        <label>رقم الهاتف<input id="regPhone" required inputmode="tel" maxlength="20" placeholder="07xxxxxxxxx"></label>
+        <label>الاسم الكامل
+          <input id="regName" required maxlength="70">
+        </label>
+        <label>رقم الهاتف
+          <input id="regPhone" required inputmode="tel" maxlength="20" placeholder="07xxxxxxxxx">
+        </label>
         <label>المحافظة
           <select id="regGovernorate" required>
             <option value="">اختر المحافظة</option>
-            <option>بغداد</option><option>كربلاء</option><option>النجف</option><option>بابل</option>
-            <option>البصرة</option><option>ذي قار</option><option>ميسان</option><option>واسط</option>
-            <option>القادسية</option><option>المثنى</option><option>ديالى</option><option>الأنبار</option>
-            <option>صلاح الدين</option><option>كركوك</option><option>نينوى</option><option>أربيل</option>
-            <option>السليمانية</option><option>دهوك</option>
+            <option>بغداد</option>
+            <option>كربلاء</option>
+            <option>النجف</option>
+            <option>بابل</option>
+            <option>البصرة</option>
+            <option>ذي قار</option>
+            <option>ميسان</option>
+            <option>واسط</option>
+            <option>القادسية</option>
+            <option>المثنى</option>
+            <option>ديالى</option>
+            <option>الأنبار</option>
+            <option>صلاح الدين</option>
+            <option>كركوك</option>
+            <option>نينوى</option>
+            <option>أربيل</option>
+            <option>السليمانية</option>
+            <option>دهوك</option>
           </select>
         </label>
-        <label>البريد الإلكتروني<input id="regEmail" type="email" required autocomplete="email"></label>
-        <label>كلمة المرور<input id="regPassword" type="password" minlength="8" required autocomplete="new-password"></label>
+        <label>البريد الإلكتروني
+          <input id="regEmail" type="email" required autocomplete="email">
+        </label>
+        <label>كلمة المرور
+          <input id="regPassword" type="password" minlength="8" required autocomplete="new-password">
+        </label>
         <button class="btn primary" type="submit">إرسال طلب الانضمام</button>
         <p class="hint">سيبقى حسابك قيد المراجعة إلى أن توافق الإدارة عليه.</p>
       </form>
+
       <p id="authMessage" class="message" aria-live="polite"></p>
     </div>
   </section>
 
   <section id="pendingView" class="panel center hidden">
-    <div class="big-icon">⌛</div><h2>طلبك قيد المراجعة</h2>
+    <div class="big-icon">⌛</div>
+    <h2>طلبك قيد المراجعة</h2>
     <p>شكراً لانضمامك إلى شركة الأفق. ستتمكن من استخدام لوحة المسوّق بعد موافقة الإدارة.</p>
     <button class="btn secondary" id="pendingLogout">تسجيل الخروج</button>
   </section>
 
   <section id="dashboardView" class="hidden">
-    <div class="welcome"><div><span class="eyebrow">لوحة العمل</span><h1 id="welcomeName">أهلاً بك</h1><p id="welcomeSub">تابع نشاطك وأرباحك من هنا.</p></div><span class="status-pill">حساب نشط</span></div>
+
+    <div class="welcome">
+      <div>
+        <span class="eyebrow">لوحة العمل</span>
+        <h1 id="welcomeName">أهلاً بك</h1>
+        <p id="welcomeSub">تابع نشاطك وأرباحك من هنا.</p>
+      </div>
+      <span class="status-pill">حساب نشط</span>
+    </div>
+
     <div id="adminNotice" class="notice hidden">أنت تدخل بصلاحية المدير.</div>
+
     <div class="stats">
-      <article class="stat"><small>إجمالي مبيعاتك</small><strong id="statSales">0 د.ع</strong></article>
-      <article class="stat"><small>عمولات مستحقة</small><strong id="statDue">0 د.ع</strong></article>
-      <article class="stat"><small>عمولات مدفوعة</small><strong id="statPaid">0 د.ع</strong></article>
-      <article class="stat"><small>طلبات الزبائن</small><strong id="statLeads">0</strong></article>
+      <article class="stat">
+        <small>إجمالي مبيعاتك</small>
+        <strong id="statSales">0 د.ع</strong>
+      </article>
+      <article class="stat">
+        <small>عمولات مستحقة</small>
+        <strong id="statDue">0 د.ع</strong>
+      </article>
+      <article class="stat">
+        <small>عمولات مدفوعة</small>
+        <strong id="statPaid">0 د.ع</strong>
+      </article>
+      <article class="stat">
+        <small>طلبات الزبائن</small>
+        <strong id="statLeads">0</strong>
+      </article>
     </div>
 
     <section id="marketerArea">
+
       <div class="grid two">
         <article class="panel">
-          <h3>رمزك التسويقي</h3><div class="code-box" id="myCode">—</div>
+          <h3>رمزك التسويقي</h3>
+          <div class="code-box" id="myCode">—</div>
           <p class="hint">اطلب من الزبون ذكر هذا الرمز عند التواصل مع المكتبة.</p>
           <button class="btn secondary" id="copyCode">نسخ الرمز</button>
         </article>
+
         <article class="panel">
-          <h3>رابط الإحالة الخاص بك</h3><div class="link-box" id="myLink">سيظهر بعد إعداد الموقع</div>
+          <h3>رابط الإحالة الخاص بك</h3>
+          <div class="link-box" id="myLink">سيظهر بعد إعداد الموقع</div>
           <p class="hint">شارك الرابط حتى يعرف النظام أنك مصدر الإحالة.</p>
           <button class="btn secondary" id="copyLink">نسخ الرابط</button>
         </article>
       </div>
+
       <article class="panel">
         <h3>إرسال طلب زبون</h3>
         <form id="leadForm" class="grid two">
-          <label>اسم الزبون<input id="leadName" required maxlength="70"></label>
-          <label>رقم هاتف الزبون<input id="leadPhone" required inputmode="tel" maxlength="20"></label>
-          <label class="full">المنتج أو تفاصيل الطلب<textarea id="leadDetails" required rows="3" maxlength="700"></textarea></label>
+          <label>اسم الزبون
+            <input id="leadName" required maxlength="70">
+          </label>
+          <label>رقم هاتف الزبون
+            <input id="leadPhone" required inputmode="tel" maxlength="20">
+          </label>
+          <label class="full">المنتج أو تفاصيل الطلب
+            <textarea id="leadDetails" required rows="3" maxlength="700"></textarea>
+          </label>
           <button class="btn primary" type="submit">إرسال الطلب للإدارة</button>
         </form>
       </article>
+
       <article class="panel">
-        <h3>منتجات ومنشورات التسويق</h3><div id="productList" class="cards"><p class="hint">لا توجد منتجات منشورة حالياً.</p></div>
+        <h3>منتجات ومنشورات التسويق</h3>
+        <div id="productList" class="cards">
+          <p class="hint">لا توجد منتجات منشورة حالياً.</p>
+        </div>
       </article>
+
       <article class="panel">
-        <h3>طلباتي</h3><div id="myLeads" class="table-wrap"></div>
+        <h3>طلباتي</h3>
+        <div id="myLeads" class="table-wrap"></div>
       </article>
+
     </section>
 
     <section id="adminArea" class="hidden">
+
       <div class="admin-grid">
+
         <article class="panel">
-          <h3>طلبات انضمام جديدة</h3><div id="pendingUsers"></div>
+          <h3>طلبات انضمام جديدة</h3>
+          <div id="pendingUsers"></div>
         </article>
+
         <article class="panel">
           <h3>إضافة منتج / منشور</h3>
+
           <form id="productForm" class="form compact">
-            <label>اسم المنتج<input id="productName" required maxlength="100"></label>
-            <label>السعر بالدينار<input id="productPrice" type="number" min="0" required></label>
-            <label>نسبة العمولة %<input id="productRate" type="number" min="0" max="50" step="0.1" required value="5"></label>
-            <label>رابط صورة المنتج (اختياري)<input id="productImage" type="url" placeholder="https://..."></label>
-            <label>نص الإعلان<textarea id="productCaption" rows="3"></textarea></label>
+            <label>اسم المنتج
+              <input id="productName" required maxlength="100">
+            </label>
+            <label>السعر بالدينار
+              <input id="productPrice" type="number" min="0" required>
+            </label>
+            <label>نسبة العمولة %
+              <input id="productRate" type="number" min="0" max="50" step="0.1" required value="5">
+            </label>
+            <label>رابط صورة المنتج (اختياري)
+              <input id="productImage" type="url" placeholder="https://...">
+            </label>
+            <label>نص الإعلان
+              <textarea id="productCaption" rows="3"></textarea>
+            </label>
             <button class="btn primary" type="submit">نشر المنتج</button>
           </form>
+
           <div id="adminProducts"></div>
         </article>
+
       </div>
+
       <article class="panel">
         <h3>طلبات الزبائن وإدارة المبيعات</h3>
         <p class="hint">حوّل الطلب إلى بيع مكتمل فقط بعد التسليم واستلام المبلغ. العمولة تُحسب من سعر البيع المؤهل بعد استبعاد التوصيل والخصومات.</p>
         <div id="allLeads" class="table-wrap"></div>
       </article>
+
       <article class="panel">
-        <h3>سجل العمولات</h3><div id="commissionList" class="table-wrap"></div>
+        <h3>سجل العمولات</h3>
+        <div id="commissionList" class="table-wrap"></div>
       </article>
+
       <article class="panel">
         <h3>تسجيل دفع أسبوعي</h3>
+
         <form id="payoutForm" class="grid two">
-          <label>معرّف المسوّق<select id="payoutUser" required><option value="">اختر المسوّق</option></select></label>
-          <label>المبلغ المدفوع بالدينار<input id="payoutAmount" type="number" min="1" required></label>
-          <label>طريقة الدفع<input id="payoutMethod" required placeholder="زين كاش / نقداً / تحويل"></label>
-          <label>رقم العملية أو ملاحظة<input id="payoutRef" maxlength="100"></label>
+          <label>معرّف المسوّق
+            <select id="payoutUser" required>
+              <option value="">اختر المسوّق</option>
+            </select>
+          </label>
+          <label>المبلغ المدفوع بالدينار
+            <input id="payoutAmount" type="number" min="1" required>
+          </label>
+          <label>طريقة الدفع
+            <input id="payoutMethod" required placeholder="زين كاش / نقداً / تحويل">
+          </label>
+          <label>رقم العملية أو ملاحظة
+            <input id="payoutRef" maxlength="100">
+          </label>
           <button class="btn primary" type="submit">تسجيل الدفعة</button>
         </form>
+
         <div id="payoutList" class="table-wrap"></div>
       </article>
+
     </section>
   </section>
 </main>
+
 <footer>© شركة الأفق للتسويق الإلكتروني — مكتبة الأفق للقرطاسية</footer>
 <div id="toast" class="toast hidden"></div>
+
 </body>
 </html>
