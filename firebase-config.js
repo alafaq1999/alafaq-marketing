@@ -1,13 +1,10 @@
-/*
-  ضع بيانات مشروع Firebase هنا.
-  Firebase Console > Project settings > Your apps > Web app > SDK setup.
-  لا تضع كلمة مرور أو مفتاحاً سرياً هنا. إعدادات Firebase الخاصة بتطبيق الويب ليست كلمة مرور.
-*/
+
 window.FIREBASE_CONFIG = {
-  apiKey: "ضع_API_KEY_هنا",
-  authDomain: "ضع-اسم-المشروع.firebaseapp.com",
-  projectId: "ضع-اسم-المشروع",
-  storageBucket: "ضع-اسم-المشروع.appspot.com",
-  messagingSenderId: "ضع_SENDER_ID",
-  appId: "ضع_APP_ID"
+  apiKey: "AIzaSyB4WrdX3crG7GgisSkx0_FmCdD6ayZpv9Y",
+  authDomain: "alafaq-marketing.firebaseapp.com",
+  projectId: "alafaq-marketing",
+  storageBucket: "alafaq-marketing.firebasestorage.app",
+  messagingSenderId: "621820997630",
+  appId: "1:621820997630:web:91fccfeae3c2ebda4edaaf",
+  measurementId: "G-KNK357CQPL"
 };
